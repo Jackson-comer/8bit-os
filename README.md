@@ -20,6 +20,16 @@ Files live in XRAM and are gone when you quit.
 Open `8BITCPU_HIII_sys.circ` in Logisim-evolution, Simulate > Reset Simulation, load `os.hex` into the Dual Port RAM, run, and type into the keyboard box.
 Full instructions, the shell/editor commands and the device map are in [README.txt](README.txt).
 
+## Documentation
+
+| | |
+|---|---|
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | the circuit: CPU, memory, the RAM bus and read chain, every device, the spare DMA port, the tools |
+| [docs/ISA.md](docs/ISA.md) | instruction format, opcodes, slots, ALU and flags, assembler syntax and pseudo-ops, calling convention |
+| [docs/OS.md](docs/OS.md) | memory map, boot, file system, shell, editor, on-CPU assembler, system commands |
+| [docs/GRAPHICS.md](docs/GRAPHICS.md) | the doubled pixel clock, the PPU and GPU chips, pong and how it was checked |
+| [docs/FUTURE.md](docs/FUTURE.md) | not built yet: plugging in the PPU, FPGA ideas |
+
 ## What is where
 
 | path | what |
