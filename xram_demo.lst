@@ -1,0 +1,72 @@
+start:
+  0000  FF0C20   ldi 0xFF, MH
+  0001  000D20   ldi 0x00, ML
+  0002  0C0F20   ldi 12, RAM
+  0003  FE0C20   ldi 0xFE, MH
+  0004  000D20   ldi 0x00, ML
+  0005  050F20   ldi 0x05, RAM
+  0006  200F20   ldi 0x20, RAM
+  0007  000F20   ldi 0x00, RAM
+  0008  000720   ldi lo(s_msg), R1
+copy:
+  0009  030C20   ldi 0x03, MH
+  000A  070D10   mov R1, ML
+  000B  0F0610   mov RAM, R2
+  000C  FE0C20   ldi 0xFE, MH
+  000D  010D20   ldi 0x01, ML
+  000E  060F10   mov R2, RAM
+  000F  070110   mov R1, A
+  0010  010020   ldi 1, B
+  0011  000730   alu ADD, R1
+  0012  000120   ldi 0, A
+  0013  060010   mov R2, B
+  0014  080930   alu CMP, X
+  0015  000970   jmpc copy
+  0016  000000   nop
+  0017  000D20   ldi 0x00, ML
+  0018  050F20   ldi 0x05, RAM
+  0019  200F20   ldi 0x20, RAM
+  001A  000F20   ldi 0x00, RAM
+show:
+  001B  FE0C20   ldi 0xFE, MH
+  001C  010D20   ldi 0x01, ML
+  001D  0F0610   mov RAM, R2
+  001E  000120   ldi 0, A
+  001F  060010   mov R2, B
+  0020  080930   alu CMP, X
+  0021  002570   jmpc put
+  0022  000000   nop
+done:
+  0023  002340   jmp done
+  0024  000000   nop
+put:
+  0025  FF0C20   ldi 0xFF, MH
+  0026  000D20   ldi 0x00, ML
+  0027  060F10   mov R2, RAM
+  0028  001B40   jmp show
+  0029  000000   nop
+s_msg:
+  0300  000068   .str 'h'
+  0301  000065   .str 'e'
+  0302  00006C   .str 'l'
+  0303  00006C   .str 'l'
+  0304  00006F   .str 'o'
+  0305  000020   .str ' '
+  0306  000066   .str 'f'
+  0307  000072   .str 'r'
+  0308  00006F   .str 'o'
+  0309  00006D   .str 'm'
+  030A  000020   .str ' '
+  030B  000058   .str 'X'
+  030C  000052   .str 'R'
+  030D  000041   .str 'A'
+  030E  00004D   .str 'M'
+  030F  000020   .str ' '
+  0310  000030   .str '0'
+  0311  000035   .str '5'
+  0312  000032   .str '2'
+  0313  000030   .str '0'
+  0314  000030   .str '0'
+  0315  000030   .str '0'
+  0316  00000A   .str '\n'
+  0317  000000   .str end

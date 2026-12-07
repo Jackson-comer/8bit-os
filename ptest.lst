@@ -1,0 +1,277 @@
+start:
+  0000  FF0C20   ldi hi(TTY), MH
+  0001  000D20   ldi lo(TTY), ML
+  0002  0C0F20   ldi 12, RAM
+  0003  050720   ldi 5, R1
+  0004  070110   mov R1, A
+  0005  050020   ldi 5, B
+  0006  080930   alu CMP, X
+  0007  010770   jmpc fail
+  0008  000000   nop
+  0009  050120   ldi 5, A
+  000A  070010   mov R1, B
+  000B  080930   alu CMP, X
+  000C  010770   jmpc fail
+  000D  000000   nop
+  000E  070110   mov R1, A
+  000F  060020   ldi 6, B
+  0010  080930   alu CMP, X
+  0011  001A70   jmpc ok1
+  0012  000000   nop
+  0013  060120   ldi 6, A
+  0014  070010   mov R1, B
+  0015  080930   alu CMP, X
+  0016  001A70   jmpc ok1
+  0017  000000   nop
+  0018  010740   jmp fail
+  0019  000000   nop
+ok1:
+  001A  FF0C20   ldi hi(TTY), MH
+  001B  000D20   ldi lo(TTY), ML
+  001C  310F20   ldi '1', RAM
+  001D  050620   ldi 5, R2
+  001E  070520   ldi 7, R3
+  001F  070110   mov R1, A
+  0020  060010   mov R2, B
+  0021  080930   alu CMP, X
+  0022  010770   jmpc fail
+  0023  000000   nop
+  0024  060110   mov R2, A
+  0025  070010   mov R1, B
+  0026  080930   alu CMP, X
+  0027  010770   jmpc fail
+  0028  000000   nop
+  0029  070110   mov R1, A
+  002A  050010   mov R3, B
+  002B  080930   alu CMP, X
+  002C  003570   jmpc _12
+  002D  000000   nop
+  002E  050110   mov R3, A
+  002F  070010   mov R1, B
+  0030  080930   alu CMP, X
+  0031  003570   jmpc _12
+  0032  000000   nop
+  0033  010740   jmp fail
+  0034  000000   nop
+  0035  070110   mov R1, A
+  0036  050010   mov R3, B
+  0037  080930   alu CMP, X
+  0038  004170   jmpc ok2a
+  0039  000000   nop
+  003A  050110   mov R3, A
+  003B  070010   mov R1, B
+  003C  080930   alu CMP, X
+  003D  004170   jmpc ok2a
+  003E  000000   nop
+  003F  010740   jmp fail
+  0040  000000   nop
+ok2a:
+  0041  070110   mov R1, A
+  0042  060010   mov R2, B
+  0043  080930   alu CMP, X
+  0044  004D70   jmpc _15
+  0045  000000   nop
+  0046  060110   mov R2, A
+  0047  070010   mov R1, B
+  0048  080930   alu CMP, X
+  0049  004D70   jmpc _15
+  004A  000000   nop
+  004B  004F40   jmp ok2
+  004C  000000   nop
+  004D  010740   jmp fail
+  004E  000000   nop
+ok2:
+  004F  FF0C20   ldi hi(TTY), MH
+  0050  000D20   ldi lo(TTY), ML
+  0051  320F20   ldi '2', RAM
+  0052  070110   mov R1, A
+  0053  050020   ldi 5, B
+  0054  080930   alu CMP, X
+  0055  010770   jmpc fail
+  0056  000000   nop
+  0057  070110   mov R1, A
+  0058  060020   ldi 6, B
+  0059  080930   alu CMP, X
+  005A  005E70   jmpc ok3a
+  005B  000000   nop
+  005C  010740   jmp fail
+  005D  000000   nop
+ok3a:
+  005E  050120   ldi 5, A
+  005F  070010   mov R1, B
+  0060  080930   alu CMP, X
+  0061  010770   jmpc fail
+  0062  000000   nop
+  0063  040120   ldi 4, A
+  0064  070010   mov R1, B
+  0065  080930   alu CMP, X
+  0066  006A70   jmpc ok3b
+  0067  000000   nop
+  0068  010740   jmp fail
+  0069  000000   nop
+ok3b:
+  006A  FD0720   ldi 0xFD, R1
+  006B  070110   mov R1, A
+  006C  000020   ldi 0, B
+  006D  080930   alu CMP, X
+  006E  007270   jmpc ok3
+  006F  000000   nop
+  0070  010740   jmp fail
+  0071  000000   nop
+ok3:
+  0072  FF0C20   ldi hi(TTY), MH
+  0073  000D20   ldi lo(TTY), ML
+  0074  330F20   ldi '3', RAM
+  0075  FF0720   ldi 0xFF, R1
+  0076  070110   mov R1, A
+  0077  010020   ldi 1, B
+  0078  000730   alu ADD, R1
+  0079  070110   mov R1, A
+  007A  000020   ldi 0, B
+  007B  080930   alu CMP, X
+  007C  010770   jmpc fail
+  007D  000000   nop
+  007E  000120   ldi 0, A
+  007F  070010   mov R1, B
+  0080  080930   alu CMP, X
+  0081  010770   jmpc fail
+  0082  000000   nop
+  0083  070110   mov R1, A
+  0084  010020   ldi 1, B
+  0085  010730   alu SUB, R1
+  0086  070110   mov R1, A
+  0087  FF0020   ldi 0xFF, B
+  0088  080930   alu CMP, X
+  0089  010770   jmpc fail
+  008A  000000   nop
+  008B  FF0120   ldi 0xFF, A
+  008C  070010   mov R1, B
+  008D  080930   alu CMP, X
+  008E  010770   jmpc fail
+  008F  000000   nop
+  0090  070110   mov R1, A
+  0091  010020   ldi 1, B
+  0092  000730   alu ADD, R1
+  0093  070110   mov R1, A
+  0094  010020   ldi 1, B
+  0095  000730   alu ADD, R1
+  0096  070110   mov R1, A
+  0097  010020   ldi 1, B
+  0098  080930   alu CMP, X
+  0099  010770   jmpc fail
+  009A  000000   nop
+  009B  010120   ldi 1, A
+  009C  070010   mov R1, B
+  009D  080930   alu CMP, X
+  009E  010770   jmpc fail
+  009F  000000   nop
+  00A0  FF0C20   ldi hi(TTY), MH
+  00A1  000D20   ldi lo(TTY), ML
+  00A2  340F20   ldi '4', RAM
+  00A3  050C20   ldi hi(0x0500), MH
+  00A4  000D20   ldi lo(0x0500), ML
+  00A5  420F20   ldi 0x42, RAM
+  00A6  050C20   ldi hi(0x0500), MH
+  00A7  000D20   ldi lo(0x0500), ML
+  00A8  0F0610   mov RAM, R2
+  00A9  060110   mov R2, A
+  00AA  420020   ldi 0x42, B
+  00AB  080930   alu CMP, X
+  00AC  010770   jmpc fail
+  00AD  000000   nop
+  00AE  420120   ldi 0x42, A
+  00AF  060010   mov R2, B
+  00B0  080930   alu CMP, X
+  00B1  010770   jmpc fail
+  00B2  000000   nop
+  00B3  050C20   ldi hi(0x0501), MH
+  00B4  010D20   ldi lo(0x0501), ML
+  00B5  060F10   mov R2, RAM
+  00B6  050C20   ldi hi(0x0501), MH
+  00B7  010D20   ldi lo(0x0501), ML
+  00B8  0F0510   mov RAM, R3
+  00B9  050110   mov R3, A
+  00BA  420020   ldi 0x42, B
+  00BB  080930   alu CMP, X
+  00BC  010770   jmpc fail
+  00BD  000000   nop
+  00BE  420120   ldi 0x42, A
+  00BF  050010   mov R3, B
+  00C0  080930   alu CMP, X
+  00C1  010770   jmpc fail
+  00C2  000000   nop
+  00C3  FF0C20   ldi hi(TTY), MH
+  00C4  000D20   ldi lo(TTY), ML
+  00C5  350F20   ldi '5', RAM
+  00C6  120720   ldi 0x12, R1
+  00C7  FE0C20   ldi 0xFE, MH
+  00C8  000D20   ldi 0x00, ML
+  00C9  010F20   ldi 0x01, RAM
+  00CA  070F10   mov R1, RAM
+  00CB  000F20   ldi 0x00, RAM
+  00CC  010D20   ldi 0x01, ML
+  00CD  5A0F20   ldi 'Z', RAM
+  00CE  510F20   ldi 'Q', RAM
+  00CF  FE0C20   ldi 0xFE, MH
+  00D0  000D20   ldi 0x00, ML
+  00D1  010F20   ldi 1, RAM
+  00D2  070F10   mov R1, RAM
+  00D3  000F20   ldi 0, RAM
+  00D4  010D20   ldi 0x01, ML
+  00D5  0F0410   mov RAM, R4
+  00D6  0F0310   mov RAM, R5
+  00D7  040110   mov R4, A
+  00D8  5A0020   ldi 'Z', B
+  00D9  080930   alu CMP, X
+  00DA  010770   jmpc fail
+  00DB  000000   nop
+  00DC  5A0120   ldi 'Z', A
+  00DD  040010   mov R4, B
+  00DE  080930   alu CMP, X
+  00DF  010770   jmpc fail
+  00E0  000000   nop
+  00E1  030110   mov R5, A
+  00E2  510020   ldi 'Q', B
+  00E3  080930   alu CMP, X
+  00E4  010770   jmpc fail
+  00E5  000000   nop
+  00E6  510120   ldi 'Q', A
+  00E7  030010   mov R5, B
+  00E8  080930   alu CMP, X
+  00E9  010770   jmpc fail
+  00EA  000000   nop
+  00EB  FF0C20   ldi hi(TTY), MH
+  00EC  000D20   ldi lo(TTY), ML
+  00ED  360F20   ldi '6', RAM
+  00EE  090720   ldi K, R1
+  00EF  070110   mov R1, A
+  00F0  090020   ldi 9, B
+  00F1  080930   alu CMP, X
+  00F2  010770   jmpc fail
+  00F3  000000   nop
+  00F4  090120   ldi 9, A
+  00F5  070010   mov R1, B
+  00F6  080930   alu CMP, X
+  00F7  010770   jmpc fail
+  00F8  000000   nop
+  00F9  FF0C20   ldi hi(TTY), MH
+  00FA  000D20   ldi lo(TTY), ML
+  00FB  370F20   ldi '7', RAM
+  00FC  FF0C20   ldi hi(TTY), MH
+  00FD  000D20   ldi lo(TTY), ML
+  00FE  200F20   ldi ' ', RAM
+  00FF  FF0C20   ldi hi(TTY), MH
+  0100  000D20   ldi lo(TTY), ML
+  0101  4F0F20   ldi 'O', RAM
+  0102  FF0C20   ldi hi(TTY), MH
+  0103  000D20   ldi lo(TTY), ML
+  0104  4B0F20   ldi 'K', RAM
+end:
+  0105  010540   jmp end
+  0106  000000   nop
+fail:
+  0107  FF0C20   ldi hi(TTY), MH
+  0108  000D20   ldi lo(TTY), ML
+  0109  210F20   ldi '!', RAM
+  010A  010540   jmp end
+  010B  000000   nop
