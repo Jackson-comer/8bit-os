@@ -3,6 +3,8 @@
 A home-built 8-bit CPU in [Logisim-evolution](https://github.com/logisim-evolution/logisim-evolution) (24-bit words, 16 register slots, memory-mapped devices),
 plus a self-hosting OS that edits, assembles and runs its own programs on the CPU. Everything here also runs in a fast Python emulator.
 
+> **Heads up: this is a passion project, so the code is messy.** Expect half-finished pieces, dead ends, and a few stale comments. It's closer to a lab notebook than a polished product.
+
 ## Try it now: the terminal emulator (TTY + OS)
 
 ```
